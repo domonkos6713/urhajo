@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Runtime.InteropServices.Marshalling;
 
 namespace urhajoprojekt
 {
@@ -16,10 +17,21 @@ namespace urhajoprojekt
 
         static int jatekosPozicio = palyaOszlopok / 2;
         static int pontszam = 0;
-        static bool fut = true;
+        static bool fut = false;
+
+        static int lejatszottJatekok = 0;
+        static int osszPont = 0;
+        static int personalBest = 0;
+        static int megsemmisitettHajok = 0;
+        static int kilottLovedekek = 0;
+
+
 
         static void Jatek()
         {
+            pontszam = 0;
+            jatekosPozicio = palyaOszlopok / 2;
+
             Console.CursorVisible = false;
 
             PalyaFeltoltes();
@@ -60,10 +72,20 @@ namespace urhajoprojekt
                 PalyaKirajzolasa();
 
             }
-            Console.SetCursorPosition(0, palyaSorok + 6);
+            Console.SetCursorPosition(0, palyaSorok + 4);
             Console.WriteLine("Játék Vége!");
-            Console.WriteLine("Elért pontszámod: "+pontszam);
+            if (pontszam > personalBest)
+            {
+                Console.WriteLine("Elért pontszámod: " + pontszam + "(saját rekord)");
+                personalBest = pontszam;
+            }
+            else
+            {
+                Console.WriteLine("Elért pontszámod: " + pontszam);
+            }
+            
             Console.CursorVisible = true;
+            MenuVissza();
         }
 
         static void PalyaFeltoltes()
@@ -140,8 +162,6 @@ namespace urhajoprojekt
             }
             Console.SetCursorPosition(0, palyaSorok + 3);
             Console.WriteLine("Pontszámod:" + pontszam);
-            Console.WriteLine("Irányítás");
-            Console.WriteLine("Balra = A/Bal nyíl | Jobbra = D/Jobb nyíl | Lövés = Space | Játék Vége = ESC ");
             //Console.SetCursorPosition(0, 0);
         }
 
@@ -172,6 +192,7 @@ namespace urhajoprojekt
                         }
                         break;
                     case ConsoleKey.Spacebar:
+                        kilottLovedekek += 1;
                         Loves();
                         break;
 
@@ -209,6 +230,8 @@ namespace urhajoprojekt
                                 palyaMatrix[i,j ] = ' ';
                                 palyaMatrix[i - 1, j ] = ' ';
                                 pontszam += 1;
+                                megsemmisitettHajok += 1;
+                                osszPont += 1;
                             }
                             else if (palyaMatrix[i - 1,j] == ' ')
                             {
@@ -245,12 +268,13 @@ namespace urhajoprojekt
                         {
                             if (j == jatekosPozicio || j == jatekosPozicio-1 || j == jatekosPozicio+1)
                             {
-                                fut = false;
+                                fut = false;  
                             }
                             else 
                             {
                                 palyaMatrix[i, j] = ' ';
                                 pontszam -= 1;
+                                osszPont -= 1;
                             }
                         }
                         else
@@ -266,9 +290,85 @@ namespace urhajoprojekt
             }
         }
 
+        static void MenuVissza()
+        {
+            char visszaValasztas = ' ';
+            Console.WriteLine("Vissza szeretnél menni a menübe?(Y/N)");
+            char menuValasztas = Convert.ToChar(Console.ReadLine().ToUpper());
+            switch (menuValasztas)
+            {
+                case 'Y':
+                    Console.Clear();
+                    Menu();
+                    break;
+                case 'N':
+                    Console.Clear();
+                    break;
+                default:
+                    MenuVissza();
+                    Console.WriteLine("Nincs ilyen parancs!");
+                    break;
+            }
+        }
+
+        static void Statisztika()
+        {
+            Console.WriteLine("=============Statisztikák=============");
+            Console.WriteLine("Játékok Indítva: " + lejatszottJatekok);
+            Console.WriteLine("Saját Pontszám Rekordod: " + personalBest);
+            Console.WriteLine("Összes Pontszám Megszerezve: " + osszPont);
+            Console.WriteLine("Összes Ellenséges Hajó Megsemmisítve: " + megsemmisitettHajok);
+            Console.WriteLine("Összes Lövedék Kilőve: "+ kilottLovedekek);
+            Console.WriteLine("======================================");
+            MenuVissza();
+        }
+        static void Utmutato()
+        {
+            Console.WriteLine("===============Útmutató===============");
+            Console.WriteLine("======================================");
+            MenuVissza();
+        }
+        static void Menu()
+        {
+            Console.WriteLine("=================Menü=================");
+            Console.WriteLine("A) Játék Indtása\nB) Statisztikák\nC) Játék Útmutatója\nD) Beállítások\nE) Kilépés");
+            Console.WriteLine("======================================");
+            Console.WriteLine("Kérlek írd be az álltalad kiválasztott opció betűjelét:");
+            char menuValasztas = Convert.ToChar(Console.ReadLine().ToUpper());
+            switch (menuValasztas)
+            {
+                case 'A':
+                    Console.Clear();
+                    lejatszottJatekok += 1;
+                    fut = true;
+                    Jatek();
+                    break;
+                case 'B':
+                    Console.Clear();
+                    Statisztika();
+                    break;
+                case 'C':
+                    Console.Clear();
+                    Utmutato();
+                    break;
+                case 'D':
+                    Console.Clear();
+                    Jatek();
+                    break;
+                case 'E':
+                    Console.Clear();
+                    break;
+                default:
+                    Console.Clear();
+                    Menu();
+                    break;
+            }
+
+        }
+
         static void Main(string[] args)
         {
-            Jatek();
+            Menu();
         }
     }
 }

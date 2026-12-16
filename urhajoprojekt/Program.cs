@@ -9,7 +9,7 @@ namespace urhajoprojekt
         static Random random = new Random();
 
 
-        static int lovesKozMs = 75;
+        static int lovesKozMs = 55;
         static int ujHajoKozMs = 1000;
         static int HajoKozMs = 500;
 
@@ -75,10 +75,12 @@ namespace urhajoprojekt
 
             }
             Console.SetCursorPosition(0, palyaSorok + 4);
+            Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("Játék Vége!");
+            Console.ForegroundColor = ConsoleColor.White;
             if (pontszam > personalBest)
             {
-                Console.WriteLine("Elért pontszámod: " + pontszam + "(saját rekord)");
+                Console.WriteLine("Elért pontszámod: " + pontszam + " (saját rekord)");
                 personalBest = pontszam;
             }
             else
@@ -163,8 +165,10 @@ namespace urhajoprojekt
                 Console.Write("=");
             }
             Console.SetCursorPosition(0, palyaSorok + 3);
-            Console.WriteLine("Pontszámod:" + pontszam);
-            //Console.SetCursorPosition(0, 0);
+            Console.Write("Pontszámod: ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write(pontszam);
+            Console.ForegroundColor = ConsoleColor.White;
         }
 
         static void Iranyitas()
@@ -193,6 +197,7 @@ namespace urhajoprojekt
                             JatekosMozgatasa();
                         }
                         break;
+                    case ConsoleKey.UpArrow:
                     case ConsoleKey.Spacebar:
                         kilottLovedekek += 1;
                         Loves();
@@ -295,7 +300,7 @@ namespace urhajoprojekt
         static void MenuVissza()
         {
             char visszaValasztas = ' ';
-            Console.WriteLine("Vissza szeretnél menni a menübe?(Y/N)");
+            Console.WriteLine("Szeretnéd folytatni a programot?(Y/N)");
             char menuValasztas = Convert.ToChar(Console.ReadLine().ToUpper());
             switch (menuValasztas)
             {
@@ -305,10 +310,13 @@ namespace urhajoprojekt
                     break;
                 case 'N':
                     Console.Clear();
+                    ProgramLeallitas();
                     break;
                 default:
                     MenuVissza();
-                    Console.WriteLine("Nincs ilyen parancs!");
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Ilyen opció nincsen, kérlek válassz másikat!");
+                    Console.ForegroundColor = ConsoleColor.White;
                     break;
             }
         }
@@ -316,11 +324,31 @@ namespace urhajoprojekt
         static void Statisztika()
         {
             Console.WriteLine("=============Statisztikák=============");
-            Console.WriteLine("Játékok Indítva: " + lejatszottJatekok);
-            Console.WriteLine("Saját Pontszám Rekordod: " + personalBest);
-            Console.WriteLine("Összes Pontszám Megszerezve: " + osszPont);
-            Console.WriteLine("Összes Ellenséges Hajó Megsemmisítve: " + megsemmisitettHajok);
-            Console.WriteLine("Összes Lövedék Kilőve: "+ kilottLovedekek);
+            Console.Write("Játékok Indítva: ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write(lejatszottJatekok);
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+            Console.Write("Saját Pontszám Rekordod: ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write(personalBest);
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+            Console.Write("Összes Pontszám Megszerezve: ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write(osszPont);
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+            Console.Write("Összes Ellenséges Hajó Megsemmisítve: ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write(megsemmisitettHajok);
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+            Console.Write("Összes Lövedék Kilőve: ");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write(kilottLovedekek);
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
             Console.WriteLine("======================================");
             MenuVissza();
         }
@@ -348,6 +376,9 @@ namespace urhajoprojekt
                     break;
                 default:
                     Console.Clear();
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Ilyen opció nincsen, kérlek válassz másikat!");
+                    Console.ForegroundColor = ConsoleColor.White;
                     BeallitasokMenu();
                     break;
             }
@@ -389,15 +420,23 @@ namespace urhajoprojekt
                     palyaSorok = Convert.ToInt32(Console.ReadLine());
                     Console.WriteLine("Hány oszlopos legyen a pályád (minimum 5, maximum 83): ");
                     palyaOszlopok = Convert.ToInt32(Console.ReadLine());
-                    if (palyaSorok < 5 || palyaOszlopok < 5 || palyaSorok > 25 || palyaSorok > 83 )
+                    if (palyaSorok < 5 || 
+                        palyaOszlopok < 5 || 
+                        palyaSorok > 25 ||
+                        palyaOszlopok > 83 )
                     {
-
+                        Console.Clear();
+                        Console.WriteLine("Hiba! Nem megfelelő értékeket adtál meg!");
+                        BeallitasokPalya();
                     }
                     Console.WriteLine("Beállítások sikeresen elmentve!");
                     MenuVissza();
                     break;
                 default:
                     Console.Clear();
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Ilyen opció nincsen, kérlek válassz másikat!");
+                    Console.ForegroundColor = ConsoleColor.White;
                     BeallitasokPalya();
                     break;
             }
@@ -410,10 +449,80 @@ namespace urhajoprojekt
             Console.WriteLine("======================================");
             Console.WriteLine("Kérlek írd be az álltalad kiválasztott opció betűjelét:");
             char beallitasNehezsegValasztas = Convert.ToChar(Console.ReadLine().ToUpper());
+            switch (beallitasNehezsegValasztas)
+            {
+                case 'A':
+                    Console.Clear();
+                    ujHajoKozMs = 1500;
+                    HajoKozMs = 750;
+                    Console.WriteLine("Beállítások sikeresen elmentve!");
+                    
+                    MenuVissza();
+                    break;
+                case 'B':
+                    Console.Clear();
+                    ujHajoKozMs = 1000;
+                    HajoKozMs = 500;
+                    Console.WriteLine("Beállítások sikeresen elmentve!");
+                    MenuVissza();
+                    break;
+                case 'C':
+                    Console.Clear();
+                    ujHajoKozMs = 500;
+                    HajoKozMs = 250;
+                    Console.WriteLine("Beállítások sikeresen elmentve!");
+                    MenuVissza();
+                    break;
+                case 'D':
+                    Console.Clear();
+                    Console.WriteLine("Milyen gyorsan jöjjenek új ellengséges hajók a játékban(Ms-ben): ");
+                    ujHajoKozMs = Convert.ToInt32(Console.ReadLine());
+                    Console.WriteLine("Milyen gyorsanak legyenek az ellenséges hajók a játékban(Ms-ben): ");
+                    HajoKozMs = Convert.ToInt32(Console.ReadLine());
+                    Console.WriteLine("Milyen gyorsak legyenek a lövedékek(Ms-ben): ");
+                    lovesKozMs = Convert.ToInt32(Console.ReadLine());
+                    if (ujHajoKozMs <= 0 || lovesKozMs <= 0 || HajoKozMs <= 0)
+                    {
+                        Console.Clear();
+                        Console.WriteLine("Hiba! Nem megfelelő értékeket adtál meg!");
+                        BeallitasokNehezseg();
+                    }
+                    Console.WriteLine("Beállítások sikeresen elmentve!");
+                    MenuVissza();
+                    break;
+                default:
+                    Console.Clear();
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Ilyen opció nincsen, kérlek válassz másikat!");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    BeallitasokNehezseg();
+                    break;
+            }
+
         }
         static void Utmutato()
         {
+            Console.WriteLine("===============Útmutató===============");
+            Console.WriteLine("A játék célja:");
+            Console.WriteLine("-A játékos egy űrhajót irányít, amelynek feladata az ellenséges hajók megsemmisítése. A cél minél több pont megszerzése és a saját rekord megdöntése.");
+            Console.WriteLine("");
+            Console.WriteLine("Pontozás:");
+            Console.WriteLine("-Ellenséges hajó megsemmisítése: +1 pont\n-Ellenséges hajó eléri a pálya alját: -1 pont\n-Ellenséges hajó eléri a játékos űrhajóját: Játék vége");
+            Console.WriteLine("===============Irányítás==============");
+            Console.WriteLine("A | Bal Nyíl - Saját űrhajó balra mozgatása\nD | Jobb Nyíl - Saját űrhajó jobbra mozgatás\nSpace | Felfele Nyíl - Lövedék kilövése\nESC - Játék leállítása");
+            Console.WriteLine("======================================");
+            MenuVissza();
+        }
 
+        static void ProgramLeallitas()
+        {
+            Console.WriteLine("======================================");
+            Console.WriteLine("Köszönöm, hogy játszottál!");
+            Console.WriteLine("======================================");
+            Console.WriteLine();
+            Console.WriteLine("A program bezárásához nyomj meg egy gombot!");
+
+            Console.ReadKey(true);
         }
         static void Menu()
         {
@@ -444,9 +553,13 @@ namespace urhajoprojekt
                     break;
                 case 'E':
                     Console.Clear();
+                    ProgramLeallitas();
                     break;
                 default:
                     Console.Clear();
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Ilyen opció nincsen, kérlek válassz másikat!");
+                    Console.ForegroundColor = ConsoleColor.White;
                     Menu();
                     break;
             }

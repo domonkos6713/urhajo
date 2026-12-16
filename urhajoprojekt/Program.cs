@@ -9,8 +9,12 @@ namespace urhajoprojekt
         static Random random = new Random();
 
 
-        const int palyaSorok = 20;
-        const int palyaOszlopok = 43;
+        static int lovesKozMs = 75;
+        static int ujHajoKozMs = 1000;
+        static int HajoKozMs = 500;
+
+        static int palyaSorok = 20;
+        static int palyaOszlopok = 43;
 
         static char[,] palyaMatrix = new char[palyaSorok, palyaOszlopok];
         static char[] palyaJatekos = new char[palyaOszlopok];
@@ -31,6 +35,8 @@ namespace urhajoprojekt
         {
             pontszam = 0;
             jatekosPozicio = palyaOszlopok / 2;
+            palyaMatrix = new char[palyaSorok, palyaOszlopok];
+            palyaJatekos = new char[palyaOszlopok];
 
             Console.CursorVisible = false;
 
@@ -41,10 +47,6 @@ namespace urhajoprojekt
             long utolsoLoves = 0;
             long ujHajo = 0;
             long utolsoHajoMozgas = 0;
-
-            const int lovesKozMs = 75;
-            const int ujHajoKozMs = 1000;
-            const int HajoKozMs = 500;
 
             while (fut)
             {
@@ -322,11 +324,96 @@ namespace urhajoprojekt
             Console.WriteLine("======================================");
             MenuVissza();
         }
+
+        static void BeallitasokMenu()
+        {
+            Console.WriteLine("=============Beállítások==============");
+            Console.WriteLine("A) Pálya Beállítások\nB) Nehézség\nC) Vissza A Menübe");
+            Console.WriteLine("======================================");
+            Console.WriteLine("Kérlek írd be az álltalad kiválasztott opció betűjelét:");
+            char beallitasValasztas = Convert.ToChar(Console.ReadLine().ToUpper());
+            switch (beallitasValasztas)
+            {
+                case 'A': 
+                    Console.Clear();
+                    BeallitasokPalya();
+                    break;
+                case 'B':
+                    Console.Clear();
+                    BeallitasokNehezseg();
+                    break;
+                case 'C':
+                    Console.Clear();
+                    Menu();
+                    break;
+                default:
+                    Console.Clear();
+                    BeallitasokMenu();
+                    break;
+            }
+        }
+
+        static void BeallitasokPalya()
+        {
+            Console.WriteLine("===========Pálya Beállítások==========");
+            Console.WriteLine("A) Kicsi(10x23)\nB) Normál(20x43)\nC) Nagy(25x63)\nD) Saját");
+            Console.WriteLine("======================================");
+            Console.WriteLine("Kérlek írd be az álltalad kiválasztott opció betűjelét:");
+            char beallitasPalyaValasztas = Convert.ToChar(Console.ReadLine().ToUpper());
+            switch (beallitasPalyaValasztas)
+            {
+                case 'A':
+                    Console.Clear();
+                    palyaSorok = 10;
+                    palyaOszlopok = 23;
+                    Console.WriteLine("Beállítások sikeresen elmentve!");
+                    MenuVissza();
+                    break;
+                case 'B':
+                    Console.Clear();
+                    palyaSorok = 20;
+                    palyaOszlopok = 43;
+                    Console.WriteLine("Beállítások sikeresen elmentve!");
+                    MenuVissza();
+                    break;
+                case 'C':
+                    Console.Clear();
+                    palyaSorok = 25;
+                    palyaOszlopok = 63;
+                    Console.WriteLine("Beállítások sikeresen elmentve!");
+                    MenuVissza();
+                    break;
+                case 'D':
+                    Console.Clear();
+                    Console.WriteLine("Hány soros legyen a pályád (minimum 5, maximum 25): ");
+                    palyaSorok = Convert.ToInt32(Console.ReadLine());
+                    Console.WriteLine("Hány oszlopos legyen a pályád (minimum 5, maximum 83): ");
+                    palyaOszlopok = Convert.ToInt32(Console.ReadLine());
+                    if (palyaSorok < 5 || palyaOszlopok < 5 || palyaSorok > 25 || palyaSorok > 83 )
+                    {
+
+                    }
+                    Console.WriteLine("Beállítások sikeresen elmentve!");
+                    MenuVissza();
+                    break;
+                default:
+                    Console.Clear();
+                    BeallitasokPalya();
+                    break;
+            }
+        }
+
+        static void BeallitasokNehezseg()
+        {
+            Console.WriteLine("=========Nehézség Beállítások==========");
+            Console.WriteLine("A) Könnyű\nB) Normál\nC) Nehéz\nD) Saját");
+            Console.WriteLine("======================================");
+            Console.WriteLine("Kérlek írd be az álltalad kiválasztott opció betűjelét:");
+            char beallitasNehezsegValasztas = Convert.ToChar(Console.ReadLine().ToUpper());
+        }
         static void Utmutato()
         {
-            Console.WriteLine("===============Útmutató===============");
-            Console.WriteLine("======================================");
-            MenuVissza();
+
         }
         static void Menu()
         {
@@ -353,7 +440,7 @@ namespace urhajoprojekt
                     break;
                 case 'D':
                     Console.Clear();
-                    Jatek();
+                    BeallitasokMenu();
                     break;
                 case 'E':
                     Console.Clear();
